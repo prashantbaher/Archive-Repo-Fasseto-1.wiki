@@ -1,6 +1,6 @@
 Welcome to the Fasseto-Application wiki!
 
-```html
+```python
 Console.WriteLine("Hello world!");
 ```
 

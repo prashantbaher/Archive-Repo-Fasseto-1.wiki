@@ -1,6 +1,6 @@
 Welcome to the Fasseto-Application wiki!
 
-```python
+```c++
 Console.WriteLine("Hello world!");
 ```
 

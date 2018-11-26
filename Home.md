@@ -1,6 +1,6 @@
 Welcome to the Fasseto-Application wiki!
 
-```cpp
+```visual basic
 Console.WriteLine("Hello world!");
 ```
 

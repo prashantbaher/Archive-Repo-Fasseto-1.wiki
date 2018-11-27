@@ -82,3 +82,40 @@ with
 if (!(sender is Control control))
     return;
 ```
+Add following line after this check
+```c#
+// Focus this control once loaded
+control.Loaded += (s, se) => control.Focus();
+```
+> `control.Loaded += (s, se) => control.Focus();` is a *in-line* method to add an event.
+In this method, after loading control, the control use `Focus()` method.
+
+Go to `LogInPage.xaml` in `Fasetto.Word` project.
+
+Go to E-mail `TextBox` and add following property to this `TextBox`.
+
+```c#
+local:IsFocusedProperty.Value ="True"
+```
+
+# Fixing the issue of not doing anything after hitting Enter key
+
+For this issue we just need to add a property to **Login Button**.
+
+Add 
+
+```c#
+IsDefault="True"
+```
+
+to 
+
+```c#
+<!--Login Button-->
+<Button Content="Login"
+        IsDefault="True"
+        local:IsBusyProperty.Value="{Binding LoginIsRunning}"
+        Command="{Binding LoginCommand}" 
+        CommandParameter="{Binding ElementName=Page}" 
+        HorizontalAlignment="Center" />
+```

@@ -60,7 +60,25 @@ namespace Fasetto.Word
 ```
 Add following line inside the class
 
-`override OnValueChanged`
+![OnValueChanged](https://github.com/prashantbaher/Fasseto-Application/blob/develop/Fasetto.Word/Fasetto.Word/Images/Other%20Resources/OnValuePropertyChanged%20image.png)
 
-This will override the method
+This will override the `OnValueChanged` method and adds following code:
 
+```c#
+public override void OnValueChanged(DependencyObject sender, DependencyPropertyChangedEventArgs e)
+{
+    base.OnValueChanged(sender, e);
+}
+```
+Now update 
+
+```c#
+base.OnValueChanged(sender, e);
+```
+with
+
+```c#
+// If we don't have a control, return
+if (!(sender is Control control))
+    return;
+```
